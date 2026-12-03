@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROYECTO BULD · PARRESÍA · HOMBRE DE PALO</title>
+  <style>
+    /* 1. CARGA DE TIPOGRAFÍAS ELEGANTES */
+    @import url('https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: "Baskervville", "Georgia", serif;
+      background-color: #1a1a1a;
+      color: #000000;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    /* TIPOGRAFÍA ESTRUCTURAL */
+    .top-nav, .book-project-tag, .cover-project-tag, .intro-title-tag,
+    .index-header, .back-to-index, .print-btn, .inner-header,
+    .page-number, .section-title, .tech-label, .image-watermark, .inner-footer,
+    .quad-selector {
+      font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif !important;
+    }
+
+    /* TIPOGRAFÍA DE ACENTO */
+    .cover-poem-signature, .prologue-signature {
+      font-family: "Playfair Display", Georgia, serif !important;
+      font-style: italic;
+    }
+
+    /* BARRA SUPERIOR Y SELECTOR DE OBRAS */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      min-height: 50px;
+      background-color: #000000;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 18px;
+      z-index: 1000;
+      font-size: 8.5pt;
+      letter-spacing: 1.5px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .quad-selector {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .quad-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      font-size: 8pt;
+      font-weight: 600;
+      border-radius: 3px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .quad-btn:hover, .quad-btn.active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .main-container {
+      padding-top: 65px;
+      padding-bottom: 40px;
+    }
+
+    /* ESTRUCTURA A4 (ESCRITORIO) */
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto 12mm auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #fcfcfc;
+      padding: 10mm 18mm 8mm 18mm;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+    }
+
+    /* PORTADA Y PRÓLOGO */
+    .book-cover { text-align: center; margin: auto 0; }
+    .book-project-tag { font-size: 11pt; letter-spacing: 5px; font-weight: 600; margin-bottom: 2mm; color: #000000; }
+    .book-main-title { font-size: 18pt; letter-spacing: 3px; font-weight: 500; margin-bottom: 4mm; color: #000000; }
+
+    .book-prologue {
+      font-size: 13pt;
+      line-height: 1.42;
+      font-style: italic;
+      color: #000000;
+      max-width: 155mm;
+      margin: 0 auto;
+      text-align: left;
+      padding: 4mm 8mm;
+      border-top: 1px solid #000000;
+      border-bottom: none;
+      font-weight: 500;
+    }
+    .intro-poem-block {
+      text-align: left;
+      margin: 0 auto;
+      width: fit-content;
+    }
+    .book-prologue p { margin: 0 0 3mm 0; }
+    .intro-title-tag { font-size: 8.5pt; letter-spacing: 3px; font-weight: 700; margin-bottom: 3mm; text-align: left; text-transform: uppercase; color: #000000; }
+    .prologue-signature { font-size: 10.5pt; text-align: right; margin-top: 3mm; color: #000000; letter-spacing: 2px; font-weight: 600; }
+
+    /* ÍNDICE Y FICHA TÉCNICA */
+    .sumario-content {
+      margin: auto 0;
+      padding-top: 6mm;
+    }
+    .index-header { font-size: 9pt; letter-spacing: 3px; border-bottom: 1px solid #000000; padding-bottom: 1.5mm; margin-bottom: 2.5mm; text-align: center; font-weight: 700; color: #000000; }
+    .index-list { list-style: none; padding: 0; margin: 0 0 3mm 0; font-size: 12pt; line-height: 1.4; }
+    .index-item { border-bottom: 1px dotted #000000; padding: 1mm 0; }
+    .index-item a { display: flex; justify-content: space-between; text-decoration: none; font-style: italic; color: #000000; font-weight: 500; }
+    .index-item a:hover { color: #000000; font-weight: 700; }
+    .index-item span:last-child { font-style: normal; font-size: 9pt; color: #000000; font-weight: 600; }
+
+    /* BOTONES DE NAVEGACIÓN E IMPRESIÓN */
+    .back-to-index {
+      position: absolute;
+      top: 10mm;
+      left: 18mm;
+      font-size: 7.5pt;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #000000;
+      background: #e0e0e0;
+      padding: 1mm 3mm;
+      border-radius: 2px;
+      text-decoration: none;
+      z-index: 10;
+      font-weight: 600;
+    }
+    .back-to-index:hover { background: #000000; color: #ffffff; }
+
+    .print-actions { display: flex; justify-content: center; gap: 8px; margin-top: 1.5mm; }
+    .print-btn {
+      background-color: #000000;
+      color: #ffffff;
+      padding: 1.5mm 4mm;
+      font-size: 7.5pt;
+      letter-spacing: 1.5px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .print-btn:hover { background-color: #333333; }
+    .print-btn-secondary { background-color: #222222; }
+
+    /* POEMAS Y PÁGINAS DE OBRA */
+    .cover-poem-body {
+      font-size: 12pt;
+      line-height: 1.42;
+      color: #000000;
+      font-style: italic;
+      text-align: left;
+      margin: 0 auto;
+      width: fit-content;
+      font-weight: 500;
+    }
+    .cover-poem-body p { margin: 0 0 3.5mm 0; }
+    .cover-poem-signature { font-size: 10pt; color: #000000; text-align: left; margin: 3mm auto 0 auto; width: fit-content; font-weight: 600; }
+
+    .visual-poem {
+      font-size: 12pt;
+      line-height: 1.38;
+      text-align: center;
+      margin: 1mm auto;
+    }
+
+    .inner-header { font-size: 10pt; letter-spacing: 3px; color: #000000; border-bottom: 1px solid #000000; padding-bottom: 1.5mm; display: flex; justify-content: space-between; align-items: center; margin-top: 6mm; font-weight: 600; }
+    .page-number { font-size: 8pt; letter-spacing: 2px; color: #000000; font-weight: 600; }
+
+    .image-container { width: 100%; height: 125mm; display: flex; align-items: center; justify-content: center; margin: 1mm 0; position: relative; cursor: pointer; background-color: #f7f7f7; }
+    .image-wrapper { position: relative; display: inline-flex; max-width: 100%; max-height: 100%; }
+    .image-wrapper img { max-width: 100%; max-height: 125mm; object-fit: contain; display: block; }
+    .image-watermark { position: absolute; bottom: 4px; left: 4px; font-size: 7pt; letter-spacing: 1.5px; color: rgba(255, 255, 255, 0.95); background: rgba(0, 0, 0, 0.7); padding: 1px 5px; z-index: 2; font-weight: 600; }
+
+    .stanza-content { text-align: center; margin-bottom: 0.5mm; }
+    .stanza-number { font-size: 12.5pt; letter-spacing: 3.5px; color: #000000; font-weight: 700; margin-bottom: 1mm; }
+    .stanza-text { font-size: 13pt; line-height: 1.38; font-style: italic; color: #000000; font-weight: 500; }
+
+    .section-title { font-size: 8pt; letter-spacing: 3px; border-bottom: 1px solid #000000; padding-bottom: 0.8mm; margin-top: 2mm; margin-bottom: 1mm; font-weight: 700; color: #000000; }
+    .tech-table { width: 100%; border-collapse: collapse; margin-bottom: 1mm; }
+    .tech-table td { padding: 0.7mm 0; border-bottom: 1px solid #000000; font-size: 7.8pt; }
+    .tech-label { letter-spacing: 1.5px; color: #000000; width: 35%; font-weight: 700; }
+    .tech-value { color: #000000; font-size: 8.2pt; font-weight: 500; }
+
+    .inner-footer { font-size: 8pt; letter-spacing: 1.5px; color: #000000; text-align: center; border-top: 1px solid #000000; padding-top: 1.5mm; line-height: 1.4; font-weight: 600; }
+    .inner-footer a { color: #000000; text-decoration: none; font-weight: 700; }
+
+    /* VISOR LIGHTBOX */
+    #lightbox { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0, 0, 0, 0.92); display: none; align-items: center; justify-content: center; z-index: 9999; }
+    #lightbox.active { display: flex; }
+    .lightbox-content-wrapper { position: relative; max-width: 85%; max-height: 85%; }
+    #lightbox img { max-width: 100%; max-height: 85vh; object-fit: contain; display: block; }
+    .lightbox-btn { position: absolute; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.3); color: #ffffff; cursor: pointer; padding: 6px 10px; border-radius: 3px; }
+    #lightbox-close { top: -35px; right: 0; font-size: 13pt; }
+
+    /* ADAPTACIÓN MÓVIL */
+    @media screen and (max-width: 768px) {
+      html, body { background-color: #121212; }
+      .top-nav { padding: 8px 10px; height: auto; flex-direction: column; gap: 6px; align-items: flex-start; }
+      .quad-selector { width: 100%; justify-content: flex-start; padding-bottom: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .quad-btn { font-size: 8.5pt; padding: 5px 10px; flex-shrink: 0; }
+
+      .main-container { padding-top: 88px; padding-bottom: 20px; }
+
+      .a4-page {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 85vh !important;
+        margin: 0 0 16px 0 !important;
+        padding: 22px 18px !important;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+        gap: 14px;
+      }
+
+      .back-to-index { position: static !important; display: inline-flex; font-size: 10pt !important; padding: 6px 12px !important; margin-bottom: 4px; }
+      .page-number { position: static !important; text-align: right; font-size: 9.5pt !important; margin-top: -28px; margin-bottom: 8px; }
+
+      .book-project-tag { font-size: 11pt !important; letter-spacing: 3px !important; margin-bottom: 6px !important; }
+      .book-main-title { font-size: 20pt !important; letter-spacing: 2px !important; line-height: 1.2 !important; margin-bottom: 12px !important; }
+
+      .book-prologue { font-size: 14.5pt !important; line-height: 1.6 !important; max-width: 100% !important; padding: 14px 0 !important; text-align: left !important; border-bottom: none !important; }
+      .intro-poem-block { text-align: left !important; width: fit-content !important; max-width: 100% !important; margin: 0 auto !important; }
+      .intro-poem-block p { text-align: left !important; }
+      .book-prologue p { margin-bottom: 12px !important; text-indent: 0 !important; }
+      .prologue-signature { font-size: 11.5pt !important; margin-top: 12px !important; }
+
+      .sumario-content { margin: 0 !important; padding-top: 0 !important; }
+      .index-header { font-size: 11pt !important; letter-spacing: 2px !important; padding-bottom: 8px !important; }
+      .index-list { font-size: 14pt !important; line-height: 1.6 !important; }
+      .index-item { padding: 10px 0 !important; }
+      .index-item span:last-child { font-size: 11pt !important; }
+
+      .cover-poem-body, .visual-poem { width: 100% !important; font-size: 12pt !important; line-height: 1.5 !important; }
+      .visual-poem { text-align: left !important; }
+
+      .inner-header { font-size: 10.5pt !important; letter-spacing: 2px !important; padding-bottom: 8px !important; }
+      .stanza-number { font-size: 13.5pt !important; letter-spacing: 3px !important; margin-bottom: 8px !important; }
+      .stanza-text { font-size: 14.5pt !important; line-height: 1.55 !important; }
+
+      .tech-table, .tech-table tbody, .tech-table tr, .tech-table td { display: block !important; width: 100% !important; }
+      .tech-table tr { border-bottom: 1px solid #000000; padding: 8px 0 !important; }
+      .tech-table td { border-bottom: none !important; padding: 3px 0 !important; }
+      .tech-label { font-size: 9.5pt !important; font-weight: 700; }
+      .tech-value { font-size: 12pt !important; line-height: 1.4 !important; }
+
+      .image-container { height: auto !important; min-height: 260px; margin: 12px 0 !important; }
+      .image-wrapper img { width: 100% !important; max-height: 72vh !important; object-fit: contain !important; }
+
+      .print-actions { flex-direction: column; gap: 10px !important; }
+      .print-btn { width: 100%; padding: 12px !important; font-size: 10.5pt !important; }
+      .inner-footer { font-size: 9.5pt !important; line-height: 1.6 !important; padding-top: 12px !important; }
+    }
+
+    /* IMPRESIÓN Y EXPORTACIÓN PDF A4 */
+    @media print {
+      .top-nav, .print-actions, .back-to-index, #lightbox {
+        display: none !important;
+      }
+
+      .main-container {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      html, body {
+        width: 210mm !important;
+        height: auto !important;
+        background-color: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .hide-on-print {
+        display: none !important;
+      }
+
+      .book-prologue {
+        font-size: 10.5pt !important;
+        line-height: 1.28 !important;
+        padding: 2.5mm 6mm !important;
+      }
+      .book-prologue p {
+        margin-bottom: 1.8mm !important;
+      }
+
+      .cover-poem-body, .visual-poem {
+        font-size: 13.5pt !important;
+        line-height: 1.38 !important;
+      }
+
+      .a4-page[data-obra] .inner-header {
+        margin-top: 0 !important;
+      }
+      .image-container {
+        height: 154mm !important;
+        max-height: 154mm !important;
+        width: 100% !important;
+        margin: 1.5mm 0 !important;
+        border: none;
+        background: none;
+      }
+      .image-wrapper {
+        position: relative !important;
+        display: inline-flex !important;
+        max-width: 174mm !important;
+        max-height: 154mm !important;
+      }
+      .image-wrapper img {
+        width: auto !important;
+        height: auto !important;
+        max-width: 174mm !important;
+        max-height: 154mm !important;
+        object-fit: contain !important;
+      }
+
+      .a4-page {
+        width: 210mm !important;
+        height: 296.8mm !important;
+        max-height: 296.8mm !important;
+        margin: 0 !important;
+        padding: 10mm 18mm 8mm 18mm !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .a4-page:not(.hide-on-print) ~ .a4-page:not(.hide-on-print) {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR Y SELECTOR RÁPIDO DE LAS 5 OBRAS -->
+  <div class="top-nav">
+    <div style="font-weight: 700; letter-spacing: 2px;">PROYECTO BULD · PARRESÍA · HOMBRE DE PALO</div>
+    <div class="quad-selector">
+      <a href="#introduccion" class="quad-btn">Inicio</a>
+      <a href="#sumario" class="quad-btn">Índice</a>
+      <a href="#obra-1" class="quad-btn">O.1</a>
+      <a href="#obra-2" class="quad-btn">O.2</a>
+      <a href="#obra-3" class="quad-btn">O.3</a>
+      <a href="#obra-4" class="quad-btn">O.4</a>
+      <a href="#obra-5" class="quad-btn">O.5</a>
+    </div>
+  </div>
+
+  <div class="main-container">
+
+    <!-- PÁGINA 1: PORTADA, NOTA INTRODUCTORIA Y POEMA INICIAL -->
+    <div class="a4-page" id="introduccion">
+      <a href="#sumario" class="back-to-index">▲ Índice</a>
+      <div style="position: absolute; right: 18mm; top: 10mm;" class="page-number">Página 1</div>
+      <div></div>
+      <div class="book-cover">
+        <div class="book-project-tag">PROYECTO BULD · PARRESÍA</div>
+        <div class="book-main-title">HOMBRE DE PALO</div>
+        <div class="book-prologue">
+          <div class="intro-title-tag">NOTA INTRODUCTORIA</div>
+          <p>El hombre de Palo sale a la calle sin pedir permiso para entrar: llega cuando las imágenes dejan de fingir nitidez y aceptan el movimiento, lo que las convierte en otra forma de decir la verdad.</p>
+          <p>Cinco fragmentos para una idea: asfalto mojado, mano temblorosa sobre el instrumento, tinta roja, paraguas que tropieza con los carteles, sombras perdidas, ramas sobrecargadas.</p>
+          <p>La cámara es ciega; solo el tiempo registra la escena. La mirada se adelanta. El hombre de Palo vuelve a casa después de disparar.</p>
+          <div class="intro-poem-block">
+            <div class="intro-title-tag" style="margin-top: 2.5mm; border-top: 1px dotted #000000; padding-top: 2mm; text-align: left;">EL HOMBRE DE PALO</div>
+            <p>
+              No está quieto;<br>
+              el movimiento es su sitio<br>
+              y su modo de vida.
+            </p>
+            <p>
+              Juega al desenfoque,<br>
+              no enseña lo real tal como es,<br>
+              se parte en mil figuras<br>
+              mientras lo ves y pasa.
+            </p>
+            <p>
+              Las siluetas se adivinan,<br>
+              no cierran el contorno,<br>
+              tienen pulso propio<br>
+              y se cuelan por las formas<br>
+              que ya están puestas;<br>
+              las líneas no lo son.
+            </p>
+            <p>
+              Andan dos pasos,<br>
+              luego tres,<br>
+              dan un salto.<br>
+              No se caen entre lo que son<br>
+              y lo que parecen;<br>
+              luego disparan<br>
+              y de pie se despide.
+            </p>
+          </div>
+          <div class="prologue-signature">El Hombre de Palo · Daniel Remeseiro, Noviembre 2026</div>
+        </div>
+      </div>
+      <div>
+        <div class="inner-footer">
+          PROYECTO BULD · PARRESÍA · HOMBRE DE PALO<br>
+          <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | WhatsApp | <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+          © Daniel Remeseiro · A Coruña, Noviembre 2026
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 2: ÍNDICE Y FICHA TÉCNICA -->
+    <div class="a4-page" id="sumario">
+      <a href="#introduccion" class="back-to-index">▲ Inicio</a>
+      <div style="position: absolute; right: 18mm; top: 10mm;" class="page-number">Página 2</div>
+      <div class="sumario-content">
+        <div class="index-header">ÍNDICE · HOMBRE DE PALO</div>
+        <ul class="index-list">
+          <li class="index-item"><a href="#obra-1"><span>1. Moderato</span><span>Pág. 3</span></a></li>
+          <li class="index-item"><a href="#obra-2"><span>2. Andante</span><span>Pág. 4</span></a></li>
+          <li class="index-item"><a href="#obra-3"><span>3. Velo vertical</span><span>Pág. 5</span></a></li>
+          <li class="index-item"><a href="#obra-4"><span>4. Presto</span><span>Pág. 6</span></a></li>
+          <li class="index-item"><a href="#obra-5"><span>5. Ráfaga en azul y naranja</span><span>Pág. 7</span></a></li>
+        </ul>
+        <div class="section-title" style="margin-top: 14mm;">FICHA TÉCNICA Y ESPECIFICACIONES</div>
+        <table class="tech-table">
+          <tr><td class="tech-label">PROYECTO</td><td class="tech-value">PROYECTO BULD · PARRESÍA · Hombre de Palo</td></tr>
+          <tr><td class="tech-label">ESTRUCTURA</td><td class="tech-value">Cinco obras poético-visuales (7 páginas)</td></tr>
+          <tr><td class="tech-label">TÉCNICA FOTOGRÁFICA</td><td class="tech-value">Exposición prolongada, barrido intencional y desenfoque óptico</td></tr>
+          <tr><td class="tech-label">FORMATO DE EDICIÓN</td><td class="tech-value">A4 Vertical (210 × 297 mm) y edición digital adaptable</td></tr>
+          <tr><td class="tech-label">SOPORTE</td><td class="tech-value">Impresión Giclée sobre papel de algodón</td></tr>
+          <tr><td class="tech-label">LUGAR Y FECHA</td><td class="tech-value">A Coruña, Galicia · Noviembre 2026</td></tr>
+        </table>
+        <div class="print-actions" style="margin-top: 3mm;">
+          <button class="print-btn print-btn-secondary" onclick="window.print()">Imprimir / Guardar PDF Completo</button>
+        </div>
+      </div>
+      <div>
+        <div class="inner-footer">
+          PROYECTO BULD · PARRESÍA · HOMBRE DE PALO<br>
+          <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | WhatsApp | <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+          © Daniel Remeseiro · A Coruña, Noviembre 2026
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 3: OBRA I · MODERATO -->
+    <div class="a4-page" id="obra-1" data-obra="obra-1">
+      <a href="#sumario" class="back-to-index">▲ Índice</a>
+      <div style="position: absolute; right: 18mm; top: 10mm;" class="page-number">Página 3</div>
+      <div class="inner-header"><span>OBRA I · OBRA VISUAL</span></div>
+      <div class="stanza-content">
+        <div class="stanza-number">MODERATO</div>
+        <div class="stanza-text">«Paso activo, sin llegar a la carrera.»</div>
+      </div>
+      <div class="image-container" onclick="openLightbox('imagen3.jpg')">
+        <div class="image-wrapper">
+          <img src="imagen3.jpg" alt="OBRA I - Moderato" class="gallery-img">
+          <div class="image-watermark">© Daniel Remeseiro</div>
+        </div>
+      </div>
+      <div class="cover-poem-body visual-poem">
+        <p style="margin: 0;">
+          No está quieto;<br>
+          el movimiento es su sitio<br>
+          y su modo de vida.
+        </p>
+      </div>
+      <div class="print-actions">
+        <button class="print-btn" onclick="imprimirObra('obra-1')">Imprimir MODERATO</button>
+        <button class="print-btn print-btn-secondary" onclick="window.print()">Imprimir / Guardar PDF Completo</button>
+      </div>
+      <div>
+        <div class="inner-footer">
+          PROYECTO BULD · OBRA I · MODERATO<br>
+          <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | WhatsApp | <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+          © Daniel Remeseiro · A Coruña, Noviembre 2026
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 4: OBRA II · ANDANTE -->
+    <div class="a4-page" id="obra-2" data-obra="obra-2">
+      <a href="#sumario" class="back-to-index">▲ Índice</a>
+      <div style="position: absolute; right: 18mm; top: 10mm;" class="page-number">Página 4</div>
+      <div class="inner-header"><span>OBRA II · OBRA VISUAL</span></div>
+      <div class="stanza-content">
+        <div class="stanza-number">ANDANTE</div>
+        <div class="stanza-text">«Marcando el pulso natural de quien simplemente camina.»</div>
+      </div>
+      <div class="image-container" onclick="openLightbox('imagen1.jpg')">
+        <div class="image-wrapper">
+          <img src="imagen1.jpg" alt="OBRA II - Andante" class="gallery-img">
+          <div class="image-watermark">© Daniel Remeseiro</div>
+        </div>
+      </div>
+      <div class="cover-poem-body visual-poem">
+        <p style="margin: 0;">
+          Juega al desenfoque,<br>
+          no enseña lo real tal como es,<br>
+          se parte en mil figuras<br>
+          mientras lo ves y pasa.
+        </p>
+      </div>
+      <div class="print-actions">
+        <button class="print-btn" onclick="imprimirObra('obra-2')">Imprimir ANDANTE</button>
+        <button class="print-btn print-btn-secondary" onclick="window.print()">Imprimir / Guardar PDF Completo</button>
+      </div>
+      <div>
+        <div class="inner-footer">
+          PROYECTO BULD · OBRA II · ANDANTE<br>
+          <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | WhatsApp | <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+          © Daniel Remeseiro · A Coruña, Noviembre 2026
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 5: OBRA III · ADAGIO MOLTO -->
+    <div class="a4-page" id="obra-3" data-obra="obra-3">
+      <a href="#sumario" class="back-to-index">▲ Índice</a>
+      <div style="position: absolute; right: 18mm; top: 10mm;" class="page-number">Página 5</div>
+      <div class="inner-header"><span>OBRA III · OBRA VISUAL</span></div>
+      <div class="stanza-content">
+        <div class="stanza-number">ADAGIO MOLTO</div>
+        <div class="stanza-text">«La gravedad hecha gesto. Un movimiento denso, casi suspendido.»</div>
+      </div>
+      <div class="image-container" onclick="openLightbox('imagen5.jpg')">
+        <div class="image-wrapper">
+          <img src="imagen5.jpg" alt="OBRA III - Adagio Molto" class="gallery-img">
+          <div class="image-watermark">© Daniel Remeseiro</div>
+        </div>
+      </div>
+      <div class="cover-poem-body visual-poem">
+        <p style="margin: 0;">
+          Las siluetas se adivinan,<br>
+          no cierran el contorno,<br>
+          tienen pulso propio<br>
+          y se cuelan por las formas<br>
+          que ya están puestas;<br>
+          las líneas no lo son.
+        </p>
+      </div>
+      <div class="print-actions">
+        <button class="print-btn" onclick="imprimirObra('obra-3')">Imprimir ADAGIO MOLTO</button>
+        <button class="print-btn print-btn-secondary" onclick="window.print()">Imprimir / Guardar PDF Completo</button>
+      </div>
+      <div>
+        <div class="inner-footer">
+          PROYECTO BULD · OBRA III · ADAGIO MOLTO<br>
+          <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | WhatsApp | <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+          © Daniel Remeseiro · A Coruña, Noviembre 2026
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 6: OBRA IV · PRESTO -->
+    <div class="a4-page" id="obra-4" data-obra="obra-4">
+      <a href="#sumario" class="back-to-index">▲ Índice</a>
+      <div style="position: absolute; right: 18mm; top: 10mm;" class="page-number">Página 6</div>
+      <div class="inner-header"><span>OBRA IV · OBRA VISUAL</span></div>
+      <div class="stanza-content">
+        <div class="stanza-number">PRESTO</div>
+        <div class="stanza-text">«Desafío al equilibrio.»</div>
+      </div>
+      <div class="image-container" onclick="openLightbox('imagen4.jpg')">
+        <div class="image-wrapper">
+          <img src="imagen4.jpg" alt="OBRA IV - Presto" class="gallery-img">
+          <div class="image-watermark">© Daniel Remeseiro</div>
+        </div>
+      </div>
+      <div class="cover-poem-body visual-poem">
+        <p style="margin: 0;">
+          Suben los brazos sueltos<br>
+          entre el rojo y el azul,<br>
+          sosteniendo en el aire<br>
+          lo que iba a caer.
+        </p>
+      </div>
+      <div class="print-actions">
+        <button class="print-btn" onclick="imprimirObra('obra-4')">Imprimir PRESTO</button>
+        <button class="print-btn print-btn-secondary" onclick="window.print()">Imprimir / Guardar PDF Completo</button>
+      </div>
+      <div>
+        <div class="inner-footer">
+          PROYECTO BULD · OBRA IV · PRESTO<br>
+          <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | WhatsApp | <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+          © Daniel Remeseiro · A Coruña, Noviembre 2026
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 7: OBRA V · VIVACE -->
+    <div class="a4-page" id="obra-5" data-obra="obra-5">
+      <a href="#sumario" class="back-to-index">▲ Índice</a>
+      <div style="position: absolute; right: 18mm; top: 10mm;" class="page-number">Página 7</div>
+      <div class="inner-header"><span>OBRA V · OBRA VISUAL</span></div>
+      <div class="stanza-content">
+        <div class="stanza-number">VIVACE</div>
+        <div class="stanza-text">«Zancada que devora el espacio.»</div>
+      </div>
+      <div class="image-container" onclick="openLightbox('imagen2.jpg')">
+        <div class="image-wrapper">
+          <img src="imagen2.jpg" alt="OBRA V - Vivace" class="gallery-img">
+          <div class="image-watermark">© Daniel Remeseiro</div>
+        </div>
+      </div>
+      <div class="cover-poem-body visual-poem">
+        <p style="margin: 0;">
+          Andan dos pasos,<br>
+          luego tres,<br>
+          dan un salto.
+        </p>
+      </div>
+      <div class="print-actions">
+        <button class="print-btn" onclick="imprimirObra('obra-5')">Imprimir VIVACE</button>
+        <button class="print-btn print-btn-secondary" onclick="window.print()">Imprimir / Guardar PDF Completo</button>
+      </div>
+      <div>
+        <div class="inner-footer">
+          PROYECTO BULD · OBRA V · VIVACE<br>
+          <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | WhatsApp | <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+          © Daniel Remeseiro · A Coruña, Noviembre 2026
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- VISOR AMPLIADO (LIGHTBOX) -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-content-wrapper">
+      <button id="lightbox-close" class="lightbox-btn">×</button>
+      <img id="lightbox-img" src="" alt="Ampliada">
+    </div>
+  </div>
+
+  <script>
+    function imprimirObra(idObra) {
+      const paginas = document.querySelectorAll('.a4-page');
+      paginas.forEach(pag => {
+        if (pag.getAttribute('data-obra') !== idObra) pag.classList.add('hide-on-print');
+      });
+      window.print();
+      paginas.forEach(pag => pag.classList.remove('hide-on-print'));
+    }
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("active");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("active");
+    }
+    document.addEventListener('keydown', function(event) {
+      if (event.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
